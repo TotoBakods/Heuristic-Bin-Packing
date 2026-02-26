@@ -1,0 +1,37 @@
+Optimization failed: name 'calculate_z_for_item' is not defined
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Users\TotoBakod\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TotoBakod\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\pool.py", line 51, in starmapstar
+    return list(itertools.starmap(args[0], args[1]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\TotoBakod\Heuristic-Bin-Packing\Warehouse-Optimizer-Flask\optimizer.py", line 853, in create_and_repair
+    sol = create_random_solution_array(num_items, warehouse_dims, items_props, allocation_zones)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\TotoBakod\Heuristic-Bin-Packing\Warehouse-Optimizer-Flask\optimizer.py", line 390, in create_random_solution_array
+    z = calculate_z_for_item(x, y, dim_x, dim_y, placed_bboxes[:i], placed_z[:i], placed_h[:i])
+        ^^^^^^^^^^^^^^^^^^^^
+NameError: name 'calculate_z_for_item' is not defined
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "c:\Users\TotoBakod\Heuristic-Bin-Packing\Warehouse-Optimizer-Flask\app.py", line 537, in run_optimization
+    best_solution, best_fitness, time_to_best = optimizer.optimize(
+                                                ^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\TotoBakod\Heuristic-Bin-Packing\Warehouse-Optimizer-Flask\optimizer.py", line 1230, in optimize
+    population = self.initialize_population(num_items, wh_dims, items_props, valid_z, allocation_zones, initial_solution=initial_sol_arr)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\TotoBakod\Heuristic-Bin-Packing\Warehouse-Optimizer-Flask\optimizer.py", line 1125, in initialize_population
+    population = pool.starmap(create_and_repair, args)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TotoBakod\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\pool.py", line 375, in starmap
+    return self._map_async(func, iterable, starmapstar, chunksize).get()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\TotoBakod\AppData\Local\Programs\Python\Python311\Lib\multiprocessing\pool.py", line 774, in get
+    raise self._value
+NameError: name 'calculate_z_for_item' is not defined
